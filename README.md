@@ -69,7 +69,7 @@ sensor:
         name: Target 1 Z
 ```
 
-See [`examples/single-target.yaml`](examples/single-target.yaml) for a full standalone
+See [`examples/multi-target.yaml`](examples/multi-target.yaml) for a full standalone
 device config.
 
 ## Protocol notes

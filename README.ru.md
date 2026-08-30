@@ -69,7 +69,7 @@ sensor:
         name: Target 1 Z
 ```
 
-Полный самостоятельный конфиг устройства — [`examples/single-target.yaml`](examples/single-target.yaml).
+Полный самостоятельный конфиг устройства — [`examples/multi-target.yaml`](examples/multi-target.yaml).
 
 ## Про протокол
 
