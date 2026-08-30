@@ -1,0 +1,80 @@
+esphome:
+  name: ld6001a-radar
+  friendly_name: LD6001A radar
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+logger:
+
+ota:
+  - platform: esphome
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [ld6001a]
+
+uart:
+  id: uart_ld6001a
+  tx_pin: GPIO1  # -> module RX
+  rx_pin: GPIO2  # -> module TX
+  # Factory default per the Hi-Link manual. If the module was previously
+  # reconfigured (USB-TTL + AT+BAUD), match that value here instead.
+  baud_rate: 921600
+
+ld6001a:
+  id: radar
+  uart_id: uart_ld6001a
+  reset_pin: GPIO4
+  throttle: 200ms
+  ground_radius_cm: 600
+  installation_height_cm: 270
+
+sensor:
+  - platform: ld6001a
+    ld6001a_id: radar
+    target_count:
+      id: radar_target_count
+      name: "Target count"
+    target_1:
+      x:
+        name: "Target 1 X"
+      y:
+        name: "Target 1 Y"
+      z:
+        name: "Target 1 Z"
+    target_2:
+      x:
+        name: "Target 2 X"
+        internal: true
+      y:
+        name: "Target 2 Y"
+        internal: true
+      z:
+        name: "Target 2 Z"
+        internal: true
+    target_3:
+      x:
+        name: "Target 3 X"
+        internal: true
+      y:
+        name: "Target 3 Y"
+        internal: true
+      z:
+        name: "Target 3 Z"
+        internal: true
+
+binary_sensor:
+  - platform: template
+    name: "Presence"
+    lambda: |-
+      return id(radar_target_count).state > 0;
